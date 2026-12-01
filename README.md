@@ -8,7 +8,8 @@ LocalMaxxing Studio turns a description into a small offline tool. Start with an
 
 Studio packages the finished tool as a `.lmxapp` file. Anyone with LocalMaxxing Runtime can open it and use it offline without installing Studio or an AI model.
 
-<img width="1311" height="751" alt="Screenshot 2026-09-14 at 2 42 41 AM" src="https://github.com/user-attachments/assets/e1e2183c-5ac6-4187-a660-8e30006709a3" />
+<img width="1311" height="762" alt="Screenshot 2026-11-28 at 2 19 28 AM" src="https://github.com/user-attachments/assets/97aef74f-b264-444c-8b15-2c3f57751d41" />
+
 
 
 ## Source
