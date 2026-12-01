@@ -2,6 +2,15 @@
 
 LocalMaxxing Runtime opens `.lmxapp` documents on macOS and Windows. LocalMaxxing Studio creates them. The v1.0.1 installers include both applications. You can find them under [**Releases**](https://github.com/junaidinam/localmaxxing/releases/latest). The Windows x64 and ARM64 installers are unsigned developer builds. The Mac disk image is signed and notarized for Apple silicon.
 
+## LocalMaxxing Studio
+
+LocalMaxxing Studio turns a description into a small offline tool. Start with an idea, like a CSV dashboard or an expense tracker, and choose a project folder. Studio breaks the work into tasks, uses local AI workers to write the code, and shows you the changes, test results, and build logs as it goes.
+
+Studio packages the finished tool as a `.lmxapp` file. Anyone with LocalMaxxing Runtime can open it and use it offline without installing Studio or an AI model.
+
+<img width="1311" height="751" alt="Screenshot 2026-09-14 at 2 42 41 AM" src="https://github.com/user-attachments/assets/e1e2183c-5ac6-4187-a660-8e30006709a3" />
+
+
 ## Source
 
 | Folder | Contents |
