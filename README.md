@@ -1,6 +1,6 @@
 # LocalMaxxing Runtime
 
-LocalMaxxing Runtime opens `.lmxapp` documents on macOS and Windows. LocalMaxxing Studio creates them. The v1.0.1 installers include both applications. You can find them under **Releases**. The Windows x64 and ARM64 installers are unsigned developer builds. The Mac disk image is signed and notarized for Apple silicon.
+LocalMaxxing Runtime opens `.lmxapp` documents on macOS and Windows. LocalMaxxing Studio creates them. The v1.0.1 installers include both applications. You can find them under [**Releases**](https://github.com/junaidinam/localmaxxing/releases/latest). The Windows x64 and ARM64 installers are unsigned developer builds. The Mac disk image is signed and notarized for Apple silicon.
 
 ## Source
 
