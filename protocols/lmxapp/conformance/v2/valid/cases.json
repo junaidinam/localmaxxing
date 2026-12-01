@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {"id": "reader-markdown-minimal", "recipe": "build-outcome", "profile": "reader-v1", "media_type": "text/markdown"},
+    {"id": "reader-plain-text", "recipe": "build-outcome", "profile": "reader-v1", "media_type": "text/plain"},
+    {"id": "artifact-browser-preview-and-original", "recipe": "build-outcome", "profile": "artifact-browser-v1", "media_type": "text/markdown"},
+    {"id": "collection-two-artifacts", "recipe": "build-outcome", "profile": "collection-v1", "artifact_count": 2}
+  ]
+}

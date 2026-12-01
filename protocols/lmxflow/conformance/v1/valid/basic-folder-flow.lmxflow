@@ -1,0 +1,122 @@
+{
+  "acceptance": {
+    "case_ids": [
+      "basic"
+    ],
+    "verifier_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "budget": {
+    "max_collection_items": 100,
+    "max_frontier_calls": 0,
+    "max_input_bytes": 1048576,
+    "max_model_calls": 0,
+    "max_output_bytes": 1048576,
+    "max_run_seconds": 300
+  },
+  "capabilities": {
+    "filesystem": {
+      "read": [
+        "inputs/**"
+      ],
+      "write": []
+    },
+    "models": [
+      "local"
+    ],
+    "network": "none"
+  },
+  "description": "Read one selected text file and publish a receipt.",
+  "format": "lmxflow",
+  "inputs": [
+    {
+      "description": "A text file beneath the selected folder.",
+      "id": "source",
+      "options": [],
+      "required": true,
+      "type": "file"
+    }
+  ],
+  "name": "Basic Folder Flow",
+  "nodes": [
+    {
+      "capabilities": [],
+      "config": {
+        "input_id": "source"
+      },
+      "id": "source",
+      "idempotency": "pure",
+      "inputs": {},
+      "max_attempts": 1,
+      "needs": [],
+      "outputs": {
+        "path": "file"
+      },
+      "timeout_seconds": 30,
+      "type": "input.file"
+    },
+    {
+      "capabilities": [
+        "files.read"
+      ],
+      "config": {
+        "max_bytes": 65536
+      },
+      "id": "read",
+      "idempotency": "read_only",
+      "inputs": {
+        "path": "$node.source.path"
+      },
+      "max_attempts": 2,
+      "needs": [
+        "source"
+      ],
+      "outputs": {
+        "text": "text"
+      },
+      "timeout_seconds": 30,
+      "type": "files.read_text"
+    },
+    {
+      "capabilities": [],
+      "config": {
+        "output_id": "result"
+      },
+      "id": "publish",
+      "idempotency": "pure",
+      "inputs": {
+        "value": "$node.read.text"
+      },
+      "max_attempts": 1,
+      "needs": [
+        "read"
+      ],
+      "outputs": {
+        "receipt": "receipt"
+      },
+      "timeout_seconds": 30,
+      "type": "output.receipt"
+    }
+  ],
+  "outputs": [
+    {
+      "description": "Digest-bound run receipt.",
+      "id": "result",
+      "node_id": "publish",
+      "port": "receipt",
+      "type": "receipt"
+    }
+  ],
+  "provenance": {
+    "compiler": "localmaxxing",
+    "compiler_version": "0.1.0",
+    "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "routing": {
+    "default_model_route": "local",
+    "frontier_after_failures": 1,
+    "max_local_strategies": 2
+  },
+  "schema_version": 1,
+  "version": "1.0.0",
+  "workflow_id": "basic-folder-flow"
+}

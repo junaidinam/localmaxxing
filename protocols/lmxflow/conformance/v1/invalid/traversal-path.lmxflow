@@ -1,0 +1,1 @@
+{"format":"lmxflow","schema_version":1,"workflow_id":"bad-path","version":"1.0.0","name":"Bad path","description":"","capabilities":{"filesystem":{"read":["../secret"],"write":[]},"models":["local"],"network":"none"},"inputs":[],"outputs":[{}],"nodes":[{}]}

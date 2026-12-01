@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://localmaxxing.org/schemas/lmxapp/generated-app-v2/package-manifest.schema.json",
+  "title": "LMXApp generated-application V2 compiled package manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_compiler_version",
+    "source_manifest_path",
+    "source_manifest_sha256",
+    "app_id",
+    "name",
+    "version",
+    "runtime_profile",
+    "runtime",
+    "window",
+    "data_schema_version",
+    "data_migrations",
+    "acceptance_workflows"
+  ],
+  "properties": {
+    "schema_version": {"const": 8},
+    "profile_compiler_version": {"const": 3},
+    "source_manifest_path": {"const": "work/localmaxxing-app.json"},
+    "source_manifest_sha256": {"$ref": "#/$defs/sha256"},
+    "app_id": {"$ref": "#/$defs/appId"},
+    "name": {"$ref": "#/$defs/appName"},
+    "version": {"$ref": "#/$defs/semver"},
+    "runtime_profile": {"const": "python-handler-web-v2"},
+    "runtime": {"$ref": "#/$defs/runtime"},
+    "window": {"$ref": "#/$defs/window"},
+    "data_schema_version": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "data_migrations": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/migrationPath"}
+    },
+    "acceptance_workflows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/identifier"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"runtime": {"properties": {"data_mode": {"const": "ephemeral"}}}}
+      },
+      "then": {"properties": {"data_migrations": {"maxItems": 0}}}
+    },
+    {
+      "if": {
+        "properties": {"runtime": {"properties": {"data_mode": {"const": "runtime-sqlite-v1"}}}}
+      },
+      "then": {"properties": {"data_migrations": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "semver": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "appId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "runtimeIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/|~)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.?/)[^\\u0000]+$"
+    },
+    "frontendPath": {
+      "allOf": [
+        {"$ref": "#/$defs/relativePath"},
+        {"pattern": "^content(?:/[^/]+)+$"}
+      ]
+    },
+    "handlerPath": {
+      "allOf": [
+        {"$ref": "#/$defs/relativePath"},
+        {"pattern": "^handler(?:/[^/]+)+\\.py$"}
+      ]
+    },
+    "migrationPath": {
+      "allOf": [
+        {"$ref": "#/$defs/relativePath"},
+        {"pattern": "^migrations(?:/[^/]+)+\\.sql$"}
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "minimum_width", "minimum_height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 320, "maximum": 7680},
+        "height": {"type": "integer", "minimum": 240, "maximum": 4320},
+        "minimum_width": {"type": "integer", "minimum": 320, "maximum": 7680},
+        "minimum_height": {"type": "integer", "minimum": 240, "maximum": 4320}
+      }
+    },
+    "fileGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grant_id", "operation", "media_types", "extensions", "max_size_bytes"],
+      "properties": {
+        "grant_id": {"$ref": "#/$defs/identifier"},
+        "operation": {"const": "selected-file-read-v1"},
+        "media_types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 160, "pattern": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$"}
+        },
+        "extensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 32, "pattern": "^\\.[a-z0-9][a-z0-9._-]{0,31}$"}
+        },
+        "max_size_bytes": {"type": "integer", "minimum": 1, "maximum": 134217728}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "launch_mode",
+        "resource_transport",
+        "navigation_policy",
+        "content_root",
+        "entry_path",
+        "frontend_asset_paths",
+        "network_policy",
+        "filesystem_policy",
+        "file_grants",
+        "handler_entry_path",
+        "handler_source_paths",
+        "handler_methods",
+        "required_python_modules",
+        "required_runtime_services",
+        "bridge_profile",
+        "bridge_client_path",
+        "bridge_client_sha256",
+        "helper_transport",
+        "helper_network_policy",
+        "python_capability_manifest_sha256",
+        "minimum_runtime_version",
+        "publisher_identity_sha256",
+        "adoption_policy",
+        "signature_algorithm",
+        "data_mode",
+        "migration_policy"
+      ],
+      "properties": {
+        "kind": {"const": "python_handler_web"},
+        "launch_mode": {"const": "runtime_brokered_helper"},
+        "resource_transport": {"const": "app-resource"},
+        "navigation_policy": {"const": "packaged-content-only"},
+        "content_root": {
+          "allOf": [
+            {"$ref": "#/$defs/relativePath"},
+            {"pattern": "^content(?:/[^/]+)*$"}
+          ]
+        },
+        "entry_path": {
+          "allOf": [
+            {"$ref": "#/$defs/frontendPath"},
+            {"pattern": "\\.html?$"}
+          ]
+        },
+        "frontend_asset_paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 768,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/frontendPath"}
+        },
+        "network_policy": {"const": "none"},
+        "filesystem_policy": {"const": "runtime-brokered-only"},
+        "file_grants": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {"$ref": "#/$defs/fileGrant"}
+        },
+        "handler_entry_path": {"$ref": "#/$defs/handlerPath"},
+        "handler_source_paths": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/handlerPath"}
+        },
+        "handler_methods": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/runtimeIdentifier"}
+        },
+        "required_python_modules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/runtimeIdentifier"}
+        },
+        "required_runtime_services": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "contains": {"const": "handler.invoke.v1"},
+          "items": {"$ref": "#/$defs/runtimeIdentifier"}
+        },
+        "bridge_profile": {"const": "window-lmx-call-v1"},
+        "bridge_client_path": {
+          "allOf": [
+            {"$ref": "#/$defs/frontendPath"},
+            {"pattern": "\\.(?:js|mjs)$"}
+          ]
+        },
+        "bridge_client_sha256": {"$ref": "#/$defs/sha256"},
+        "helper_transport": {"const": "bounded-ipc-v1"},
+        "helper_network_policy": {"const": "none"},
+        "python_capability_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "minimum_runtime_version": {"$ref": "#/$defs/semver"},
+        "publisher_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "adoption_policy": {"const": "per-install-or-explicit-adoption-v1"},
+        "signature_algorithm": {"const": "ed25519-v1"},
+        "data_mode": {"enum": ["ephemeral", "runtime-sqlite-v1"]},
+        "migration_policy": {"enum": ["none", "forward-only-transactional-v1"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"data_mode": {"const": "ephemeral"}}},
+          "then": {"properties": {"migration_policy": {"const": "none"}}}
+        },
+        {
+          "if": {"properties": {"data_mode": {"const": "runtime-sqlite-v1"}}},
+          "then": {"properties": {"migration_policy": {"const": "forward-only-transactional-v1"}}}
+        }
+      ]
+    }
+  }
+}

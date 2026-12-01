@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://localmaxxing.org/schemas/lmxapp/generated-app-v3/launch-plan.schema.json",
+  "title": "LMXApp V3 static records launch plan",
+  "$ref": "package-manifest.schema.json"
+}

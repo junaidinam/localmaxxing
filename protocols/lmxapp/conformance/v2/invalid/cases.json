@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {"id": "path-traversal", "risk": "path", "reason": "member_path_unsafe"},
+    {"id": "symlink-input", "risk": "path", "reason": "archive_symlink_rejected"},
+    {"id": "duplicate-artifact-id", "risk": "ambiguity", "reason": "duplicate_artifact_id"},
+    {"id": "unknown-renderer", "risk": "capability", "reason": "unsupported_presentation_profile"},
+    {"id": "passive-capability", "risk": "capability", "reason": "passive_capability_rejected"},
+    {"id": "passive-script", "risk": "active-content", "reason": "passive_active_content_rejected"},
+    {"id": "opaque-custom-without-preview", "risk": "overclaim", "reason": "artifact_preview_required"},
+    {"id": "payload-digest", "risk": "integrity", "reason": "payload_digest_mismatch"},
+    {"id": "index-coverage", "risk": "integrity", "reason": "artifact_index_coverage_mismatch"},
+    {"id": "oversized-payload", "risk": "resource", "reason": "member_size_exceeded"}
+  ]
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localmaxxing-lmxflow"
+version = "1.0.0"
+description = "LMXFlow v1 data-only workflow protocol, validator, and conformance SDK"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["jsonschema>=4", "pytest>=8"]
+
+[project.scripts]
+lmxflow = "localmaxxing_lmxflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["localmaxxing_lmxflow*"]
+
+[tool.setuptools.data-files]
+"schemas/lmxflow/v1" = [
+  "schemas/v1/lmxflow.schema.json",
+  "schemas/v1/error-codes.json",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "family": "generated-app-v2",
+  "cases": [
+    {"id": "missing-publisher-envelope", "recipe": "remove-member", "risk": "trust-binding"},
+    {"id": "stale-package-identity", "recipe": "change-content-with-stale-identity", "risk": "identity"},
+    {"id": "stale-signing-request", "recipe": "change-identity-with-stale-request", "risk": "signature-binding"},
+    {"id": "stale-signing-result", "recipe": "change-request-with-stale-result", "risk": "signature-binding"},
+    {"id": "publisher-identity-mismatch", "recipe": "change-publisher-identity", "risk": "publisher-trust"},
+    {"id": "capability-digest-mismatch", "recipe": "change-capability-digest", "risk": "capability"},
+    {"id": "invalid-capability-build-receipt", "recipe": "change-external-receipt-digest", "risk": "capability"},
+    {"id": "unsigned-capability-build-receipt", "recipe": "change-valid-receipt-with-stale-signature", "risk": "capability-binding"},
+    {"id": "missing-bridge-client", "recipe": "remove-declared-bridge-client", "risk": "bridge-trust"},
+    {"id": "changed-bridge-client", "recipe": "change-bridge-client-with-stale-digest", "risk": "bridge-trust"},
+    {"id": "undeclared-frontend-asset", "recipe": "add-signed-content-member", "risk": "declared-closure"},
+    {"id": "missing-frontend-asset", "recipe": "remove-declared-content-member", "risk": "declared-closure"},
+    {"id": "undeclared-handler-source", "recipe": "add-signed-python-source", "risk": "declared-closure"},
+    {"id": "missing-handler-source", "recipe": "remove-declared-python-source", "risk": "declared-closure"},
+    {"id": "forbidden-interpreter", "recipe": "add-declared-interpreter", "risk": "embedded-runtime"},
+    {"id": "forbidden-virtualenv-cache", "recipe": "add-declared-package-cache", "risk": "embedded-runtime"},
+    {"id": "forbidden-mutable-database", "recipe": "add-declared-sqlite-file", "risk": "mutable-state"},
+    {"id": "forbidden-native-member", "recipe": "add-declared-native-member", "risk": "native-code"},
+    {"id": "embedded-product-ready", "recipe": "change-controller-role", "risk": "readiness-overclaim"},
+    {"id": "duplicate-member", "recipe": "duplicate-member", "risk": "ambiguity"},
+    {"id": "parent-traversal", "recipe": "add-member", "risk": "path-traversal"}
+  ]
+}

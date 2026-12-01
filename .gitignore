@@ -1,0 +1,15 @@
+﻿# Local build / editor noise if someone builds inside the export tree
+**/bin/
+**/obj/
+**/.build/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/.DS_Store
+**/._*
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key

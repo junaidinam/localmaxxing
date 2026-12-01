@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "results": {
+    "invalid-zip": {"reason": "invalid_zip_container", "code": "LMXAPP-E-ZIP-INVALID", "stage": "zip-envelope"},
+    "absolute-path": {"reason": "unsafe_member_path", "code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory"},
+    "parent-traversal": {"reason": "unsafe_member_path", "code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory"},
+    "symlink-member": {"reason": "regular_member_required", "code": "LMXAPP-E-ZIP-MEMBER-TYPE", "stage": "archive-inventory"},
+    "duplicate-member": {"reason": "duplicate_normalized_member", "code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory"},
+    "case-collision": {"reason": "duplicate_normalized_member", "code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory"},
+    "unicode-normalization": {"reason": "non_normalized_member_path", "code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory"},
+    "declared-quota": {"reason": "resource_limit_metadata_only", "code": "LMXAPP-E-LIMIT", "stage": "archive-inventory"},
+    "undeclared-content": {"reason": "member_outside_profile_scope", "code": "LMXAPP-E-PROFILE-CLOSURE", "stage": "profile-closure"},
+    "secret-material": {"reason": "secret_material_detected", "code": "LMXAPP-E-SECRET", "stage": "content-scan"},
+    "digest-tamper": {"reason": "artifact_index_digest_mismatch", "code": "LMXAPP-E-INTEGRITY-MANIFEST", "stage": "artifact-index"},
+    "invalid-json": {"reason": "invalid_json_member", "code": "LMXAPP-E-JSON", "stage": "json"},
+    "schema-drift": {"reason": "invalid_package_manifest", "code": "LMXAPP-E-MANIFEST", "stage": "manifest"},
+    "entry-escape": {"reason": "invalid_package_manifest", "code": "LMXAPP-E-MANIFEST", "stage": "manifest"},
+    "unsupported-version": {"reason": "invalid_package_manifest", "code": "LMXAPP-E-MANIFEST", "stage": "manifest"},
+    "static-relaunch-required": {"reason": "static_durable_persistence_unsupported", "code": "LMXAPP-E-PROFILE-STATIC-DURABLE-PERSISTENCE", "stage": "manifest"},
+    "forged-data-identity": {"reason": "controller_envelope_project_mismatch", "code": "LMXAPP-E-CONTROLLER", "stage": "controller-envelope"},
+    "forged-signer-identity": {"reason": "invalid_package_manifest", "code": "LMXAPP-E-MANIFEST", "stage": "manifest"},
+    "branding-confusion": {"reason": "unexpected_archive_comment", "code": "LMXAPP-E-ZIP-INVALID", "stage": "zip-envelope"}
+  }
+}

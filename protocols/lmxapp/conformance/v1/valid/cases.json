@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "golden-static-reset",
+      "recipe": "copy-golden",
+      "source": "tests/fixtures/lmxapp-v1/valid-static.lmxapp",
+      "clauses": ["container", "static-web-v1", "relaunch-reset-required"]
+    },
+    {
+      "id": "golden-python-format-only",
+      "recipe": "copy-golden",
+      "source": "tests/fixtures/lmxapp-v1/valid-python.lmxapp",
+      "clauses": ["container", "python-stdlib-web-v1", "executable-trust-denied"]
+    },
+    {
+      "id": "static-no-persistence",
+      "recipe": "build-static",
+      "persistence_mode": "not_applicable",
+      "clauses": ["source-manifest", "static-web-v1", "no-relaunch"]
+    },
+    {
+      "id": "unicode-nested-static",
+      "recipe": "build-static",
+      "name": "Résumé Board",
+      "content_paths": ["web/index.html", "web/assets/résumé.js"],
+      "clauses": ["nfc-paths", "nested-content"]
+    },
+    {
+      "id": "boundary-valid-metadata",
+      "recipe": "assert-implementation-limits",
+      "limits": {
+        "max_members": 10000,
+        "max_content_file_bytes": 33554432,
+        "max_expanded_bytes": 268435456,
+        "max_json_member_bytes": 1048576
+      },
+      "clauses": ["resource-limits"]
+    }
+  ]
+}

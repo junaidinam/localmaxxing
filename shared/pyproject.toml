@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localmaxxing-shared"
+version = "0.1.0"
+description = "Authority-free shared contracts for the LocalMaxxing product family"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["localmaxxing_shared*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

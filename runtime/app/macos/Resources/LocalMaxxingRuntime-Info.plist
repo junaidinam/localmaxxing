@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>LMXStaticRecordsVersion</key>
+  <integer>1</integer>
+  <key>LMXClipboardWriteVersion</key>
+  <integer>1</integer>
+  <key>LMXCSVExportVersion</key>
+  <integer>1</integer>
+  <key>LMXRuntimeDependencyProbeVersion</key>
+  <integer>1</integer>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>LocalMaxxingRuntime</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIdentifier</key>
+  <string>ai.localmaxxing.runtime</string>
+  <key>CFBundleName</key>
+  <string>LocalMaxxing Runtime</string>
+  <key>CFBundleDisplayName</key>
+  <string>LocalMaxxing Runtime</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>lmxapp</string>
+      </array>
+      <key>CFBundleTypeName</key>
+      <string>LocalMaxxing Application</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>LSHandlerRank</key>
+      <string>Owner</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>ai.localmaxxing.lmxapp</string>
+      </array>
+    </dict>
+  </array>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.1</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>LocalMaxxingApplicationSupportRoot</key>
+  <string>LocalMaxxing Runtime</string>
+  <key>LocalMaxxingCacheRoot</key>
+  <string>LocalMaxxing Runtime</string>
+  <key>LocalMaxxingDefaultsDomain</key>
+  <string>ai.localmaxxing.runtime</string>
+  <key>LocalMaxxingLogRoot</key>
+  <string>LocalMaxxing Runtime</string>
+  <key>LocalMaxxingUpdateChannel</key>
+  <string>runtime</string>
+  <key>NSHumanReadableCopyright</key>
+  <string>Copyright 2026 LocalMaxxing.</string>
+  <key>UTExportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeConformsTo</key>
+      <array>
+        <string>public.data</string>
+      </array>
+      <key>UTTypeDescription</key>
+      <string>LocalMaxxing Application</string>
+      <key>UTTypeIdentifier</key>
+      <string>ai.localmaxxing.lmxapp</string>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key>
+        <array>
+          <string>lmxapp</string>
+        </array>
+        <key>public.mime-type</key>
+        <string>application/vnd.localmaxxing.generated-app+zip</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

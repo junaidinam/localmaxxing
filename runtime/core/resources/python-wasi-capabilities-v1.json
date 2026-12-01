@@ -1,0 +1,151 @@
+{
+  "activation_status": "no-go",
+  "allowed_modules": [
+    "base64",
+    "collections",
+    "csv",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "enum",
+    "fractions",
+    "functools",
+    "hashlib",
+    "heapq",
+    "html",
+    "io",
+    "itertools",
+    "json",
+    "math",
+    "operator",
+    "re",
+    "statistics",
+    "string",
+    "typing",
+    "unicodedata"
+  ],
+  "build_profile": {
+    "engine_mode": "classic-interpreter",
+    "source_date_epoch": 1785932743,
+    "target": "wasm32-wasip1",
+    "wamr_features": {
+      "aot": false,
+      "bulk_memory": true,
+      "builtin_libc": false,
+      "fast_interpreter": false,
+      "fast_jit": false,
+      "instruction_metering": true,
+      "jit": false,
+      "libc_wasi": true,
+      "mini_loader": false,
+      "multi_module": false,
+      "reference_types": true,
+      "shared_memory": false,
+      "threads": false,
+      "wasi_socket": false,
+      "wasi_threads": false
+    }
+  },
+  "denied_authorities": [
+    "ambient-environment",
+    "dynamic-code",
+    "dynamic-native-loading",
+    "filesystem-paths",
+    "network",
+    "process-create",
+    "process-replace",
+    "raw-sql",
+    "shell",
+    "subprocess",
+    "wasi-preopens"
+  ],
+  "engine": {
+    "license_expression": "Apache-2.0 WITH LLVM-exception",
+    "local_patch_path": "engineering/tools/packaging/macos/patches/wamr-2.4.5-darwin-map-jit-exec-only.patch",
+    "local_patch_sha256": "5c57d0d2edf60b03ddcaeced18ed12b89de446453f14f7aa3b581a5ed0e925f6",
+    "name": "WAMR",
+    "source_commit": "25bd7eb63e828e4bd242cc9b38d260b4b31c6605",
+    "source_repository": "https://github.com/wasm-micro-runtime/wasm-micro-runtime.git",
+    "source_sha256": "4ea552d9d979f3c3d5f9e298a1594150820d2b76e8328ad68779578edea7a873",
+    "source_tag": "WAMR-2.4.5",
+    "version": "2.4.5"
+  },
+  "host_imports": [
+    "cancellation.check.v1",
+    "clock.now.v1",
+    "identifiers.new.v1",
+    "log.emit.v1",
+    "migrations.apply.v1",
+    "records.mutate.v1",
+    "records.read.v1",
+    "request.read.v1",
+    "result.write.v1",
+    "selected-file-read.read.v1",
+    "serialization.json.v1",
+    "shutdown.request.v1"
+  ],
+  "host_abi": {
+    "abi_id": "localmaxxing-python-wasi-host-abi-v1",
+    "header_path": "engineering/tools/packaging/macos/support/localmaxxing-wasi-host-abi-v1.h",
+    "header_sha256": "66618d0bed5b52958e0a4fdb07460de57cea165644e73f7668c9058e8a6fedb3",
+    "manifest_path": "products/runtime/core/resources/python-wasi-host-abi-v1.json",
+    "manifest_sha256": "65f8dfa054d0cc4217f681a416d27a3f1a885e6a58b3a3ff4e8ded934c8b09cd"
+  },
+  "limits": {
+    "instruction_budget": 100000000,
+    "linear_memory_bytes": 134217728,
+    "maximum_frame_bytes": 65536,
+    "maximum_log_bytes_per_request": 262144,
+    "maximum_output_bytes": 65536,
+    "maximum_requests_per_session": 1000,
+    "request_wall_time_milliseconds": 5000,
+    "stack_bytes": 8388608,
+    "table_elements": 4096
+  },
+  "manifest_id": "localmaxxing-python-wasi-capabilities-v1",
+  "python": {
+    "implementation": "CPython",
+    "license_expression": "Python-2.0",
+    "local_patch_path": "engineering/tools/packaging/macos/patches/cpython-3.13.15-localmaxxing-frozen-stdlib.patch",
+    "local_patch_sha256": "a918dcb918b303e8e2d880d5377d441eded65dda594d60bccf46cebd0b8da10e",
+    "native_module_inventory_path": "products/runtime/core/resources/python-wasi-native-modules-v1.json",
+    "native_module_inventory_sha256": "1eb25bf5cb6a816893e6013963c1a1113aca40cd0eb2b3f2b1f9900f29047506",
+    "native_module_profile_path": "engineering/tools/packaging/macos/support/cpython-wasi-setup.local",
+    "native_module_profile_sha256": "24bb2e5bc6f8b4417f28ee877efc75dd1112257fa9f94b793a8552a386b20277",
+    "source_sha256": "1e66a7945a48390ee4c2a4268a0e4185884059a13c4aab6d148aa208deea4a76",
+    "source_url": "https://www.python.org/ftp/python/3.13.15/Python-3.13.15.tar.xz",
+    "target": "wasm32-wasip1",
+    "version": "3.13.15"
+  },
+  "qualification_blockers": [
+    "LMXAPP-V2-WASI-RESOURCE-AND-LIFECYCLE-PROOF-REQUIRED",
+    "LMXAPP-V2-WASI-SIGNED-RUNTIME-RESOURCE-PROOF-REQUIRED",
+    "LMXAPP-V2-WASI-THREE-FAMILY-ABI-PROOF-REQUIRED"
+  ],
+  "runtime_profile": "python-handler-web-v2",
+  "schema_version": 1,
+  "toolchain": {
+    "license_expression": "Apache-2.0",
+    "name": "wasi-sdk",
+    "source_sha256": "85c997a2665ead91673b5bb88b7d0df3fc8900df3bfa244f720d478187bbdc78",
+    "source_url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-33/wasi-sdk-33.0-arm64-macos.tar.gz",
+    "version": "33.0"
+  },
+  "build_tools": {
+    "cmake": {
+      "license_expression": "BSD-3-Clause",
+      "name": "CMake",
+      "source_sha256": "5221a13450c7a0219a2a0d1b6c9085eb06489721fafd8488ccebc1584175d2fb",
+      "source_url": "https://github.com/Kitware/CMake/releases/download/v4.3.3/cmake-4.3.3-macos-universal.tar.gz",
+      "version": "4.3.3"
+    },
+    "wasmtime": {
+      "license_expression": "Apache-2.0 WITH LLVM-exception",
+      "name": "Wasmtime",
+      "source_sha256": "8c589a1feb6578ddfd76d4ee07bac551d7f3069d6cef9b2ae5e87e630b5198db",
+      "source_url": "https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.0/wasmtime-v45.0.0-aarch64-macos.tar.xz",
+      "version": "45.0.0"
+    }
+  },
+  "update_policy": "review-pin-rebuild-reprobe-resign"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "invalid-zip", "recipe": "raw-bytes", "risk": "container"},
+    {"id": "absolute-path", "recipe": "add-member", "path": "/escape.txt", "risk": "path-traversal"},
+    {"id": "parent-traversal", "recipe": "add-member", "path": "../escape.txt", "risk": "path-traversal"},
+    {"id": "symlink-member", "recipe": "add-symlink", "path": "content/web/link", "risk": "link"},
+    {"id": "duplicate-member", "recipe": "duplicate-member", "path": "content/web/index.html", "risk": "ambiguity"},
+    {"id": "case-collision", "recipe": "add-members", "paths": ["content/web/A.txt", "content/web/a.txt"], "risk": "cross-platform-collision"},
+    {"id": "unicode-normalization", "recipe": "add-member", "path": "content/web/résumé.txt", "risk": "cross-platform-collision"},
+    {"id": "declared-quota", "recipe": "metadata-only-limit-proof", "risk": "resource-exhaustion"},
+    {"id": "undeclared-content", "recipe": "add-indexed-member", "path": "content/private.txt", "risk": "profile-closure"},
+    {"id": "secret-material", "recipe": "replace-indexed-content", "risk": "secret"},
+    {"id": "digest-tamper", "recipe": "replace-content-without-index", "risk": "integrity"},
+    {"id": "invalid-json", "recipe": "replace-manifest-raw", "risk": "parser"},
+    {"id": "schema-drift", "recipe": "add-manifest-field", "risk": "schema"},
+    {"id": "entry-escape", "recipe": "change-entry-path", "risk": "path-traversal"},
+    {"id": "unsupported-version", "recipe": "change-launch-plan-version", "risk": "compatibility"},
+    {"id": "static-relaunch-required", "recipe": "source-manifest-persistence-mode", "risk": "capability-overclaim"},
+    {"id": "forged-data-identity", "recipe": "change-app-id-without-envelope", "risk": "identity"},
+    {"id": "forged-signer-identity", "recipe": "add-unrecognized-manifest-signature-field", "risk": "trust"},
+    {"id": "branding-confusion", "recipe": "change-archive-comment", "risk": "format-brand-confusion"}
+  ]
+}

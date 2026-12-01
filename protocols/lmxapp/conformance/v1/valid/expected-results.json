@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "results": {
+    "golden-static-reset": {
+      "valid": true,
+      "artifact_sha256": "339569085517c28f3eb6be16345af53c63efe496c3483bcf412c4d7386b6258a",
+      "app_id": "com.localmaxxing.generated.fixturestatic",
+      "runtime_profile": "static-web-v1",
+      "member_count": 6,
+      "warnings": []
+    },
+    "golden-python-format-only": {
+      "valid": true,
+      "artifact_sha256": "2b094101c211a8f981807bfcbbddd70bfee78ab25f57b03ac9bd3af099a3d46b",
+      "app_id": "com.localmaxxing.generated.fixturepython",
+      "runtime_profile": "python-stdlib-web-v1",
+      "member_count": 10,
+      "warnings": ["LMXAPP-W-PYTHON-EXECUTION-DENIED"]
+    },
+    "static-no-persistence": {"valid": true, "persistence_mode": "not_applicable"},
+    "unicode-nested-static": {"valid": true, "normalization": "NFC"},
+    "boundary-valid-metadata": {"valid": true, "allocates_boundary_archive": false}
+  }
+}

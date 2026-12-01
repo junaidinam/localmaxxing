@@ -1,0 +1,107 @@
+{
+  "abi_id": "localmaxxing-python-wasi-host-abi-v1",
+  "buffer_contract": {
+    "encoding": "utf-8-json",
+    "maximum_request_bytes": 65536,
+    "maximum_response_bytes": 65536,
+    "wamr_signature": "(*~*~)i"
+  },
+  "module_name": "localmaxxing_v1",
+  "operations": [
+    {
+      "capability_import": "cancellation.check.v1",
+      "effect_class": "control",
+      "function_name": "cancellation_check"
+    },
+    {
+      "capability_import": "clock.now.v1",
+      "effect_class": "read",
+      "function_name": "clock_now"
+    },
+    {
+      "capability_import": "identifiers.new.v1",
+      "effect_class": "mutation",
+      "function_name": "identifiers_new"
+    },
+    {
+      "capability_import": "log.emit.v1",
+      "effect_class": "mutation",
+      "function_name": "log_emit"
+    },
+    {
+      "capability_import": "migrations.apply.v1",
+      "effect_class": "mutation",
+      "function_name": "migrations_apply"
+    },
+    {
+      "capability_import": "records.mutate.v1",
+      "effect_class": "mutation",
+      "function_name": "records_mutate"
+    },
+    {
+      "capability_import": "records.read.v1",
+      "effect_class": "read",
+      "function_name": "records_read"
+    },
+    {
+      "capability_import": "request.read.v1",
+      "effect_class": "control",
+      "function_name": "request_read"
+    },
+    {
+      "capability_import": "result.write.v1",
+      "effect_class": "control",
+      "function_name": "result_write"
+    },
+    {
+      "capability_import": "selected-file-read.read.v1",
+      "effect_class": "read",
+      "function_name": "selected_file_read"
+    },
+    {
+      "capability_import": "serialization.json.v1",
+      "effect_class": "read",
+      "function_name": "serialization_json"
+    },
+    {
+      "capability_import": "shutdown.request.v1",
+      "effect_class": "control",
+      "function_name": "shutdown_request"
+    }
+  ],
+  "return_codes": [
+    {
+      "code": -8,
+      "name": "in_doubt"
+    },
+    {
+      "code": -7,
+      "name": "quota_exceeded"
+    },
+    {
+      "code": -6,
+      "name": "host_error"
+    },
+    {
+      "code": -5,
+      "name": "cancelled"
+    },
+    {
+      "code": -4,
+      "name": "session_closed"
+    },
+    {
+      "code": -3,
+      "name": "response_buffer_too_small"
+    },
+    {
+      "code": -2,
+      "name": "capability_denied"
+    },
+    {
+      "code": -1,
+      "name": "invalid_request"
+    }
+  ],
+  "schema_version": 1
+}

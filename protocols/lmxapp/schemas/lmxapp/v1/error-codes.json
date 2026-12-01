@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "namespace": "LMXAPP-E",
+  "compatibility": "Codes are stable API for LMXApp v1. Explanatory text may improve without changing code meaning.",
+  "validation_order": [
+    "input",
+    "zip-envelope",
+    "archive-inventory",
+    "member-read",
+    "json",
+    "manifest",
+    "controller-envelope",
+    "artifact-index",
+    "build-provenance",
+    "publisher-envelope",
+    "profile-closure",
+    "content-scan",
+    "runtime-policy"
+  ],
+  "errors": [
+    {"code": "LMXAPP-E-INPUT-UNREADABLE", "stage": "input", "implementation_reasons": ["artifact_unreadable", "artifact_regular_file_required", "artifact_symlink_rejected", "artifact_bytes_required", "artifact_changed_during_scan"], "security_category": "filesystem", "explanation": "The input cannot be read and retained as one unchanged regular non-symlink package."},
+    {"code": "LMXAPP-E-ZIP-INVALID", "stage": "zip-envelope", "implementation_reasons": ["invalid_zip_container", "empty_archive", "archive_prefix_rejected", "archive_suffix_rejected", "non_canonical_zip_layout", "unexpected_archive_comment", "unsupported_zip_flags"], "security_category": "container", "explanation": "The ZIP envelope is empty, malformed, noncanonical, or not the frozen LMXApp envelope."},
+    {"code": "LMXAPP-E-ZIP-MEMBER-PATH", "stage": "archive-inventory", "implementation_reasons": ["unsafe_member_path", "non_normalized_member_path", "duplicate_normalized_member", "member_path_too_long"], "security_category": "path-traversal", "explanation": "A member path is unsafe, nonportable, duplicate, or normalization-conflicting."},
+    {"code": "LMXAPP-E-ZIP-MEMBER-TYPE", "stage": "archive-inventory", "implementation_reasons": ["regular_member_required", "unexpected_member_mode", "unix_metadata_required", "unsupported_compression", "non_deterministic_timestamp", "members_not_sorted", "zip_extra_fields_rejected"], "security_category": "container", "explanation": "A member type, order, or deterministic ZIP attribute violates the package contract."},
+    {"code": "LMXAPP-E-LIMIT", "stage": "archive-inventory", "implementation_reasons": ["archive_size_exceeded", "expanded_size_exceeded", "member_count_exceeded", "member_size_exceeded", "compression_ratio_exceeded", "json_member_too_large"], "security_category": "resource-exhaustion", "explanation": "A declared or observed package resource limit was exceeded."},
+    {"code": "LMXAPP-E-MEMBER-READ", "stage": "member-read", "implementation_reasons": ["member_read_failed", "member_size_mismatch"], "security_category": "integrity", "explanation": "A bounded member read failed or did not match its declared length."},
+    {"code": "LMXAPP-E-REQUIRED-MEMBER", "stage": "json", "implementation_reasons": ["required_member_missing", "manifest_missing", "package_entry_missing"], "security_category": "structure", "explanation": "A required v1 control or profile member is absent."},
+    {"code": "LMXAPP-E-JSON", "stage": "json", "implementation_reasons": ["invalid_json", "invalid_json_member", "duplicate_json_key", "non_finite_json_number"], "security_category": "parser", "explanation": "A control member is not strict bounded JSON."},
+    {"code": "LMXAPP-E-MANIFEST", "stage": "manifest", "implementation_reasons": ["invalid_package_manifest", "unknown_field", "missing_field", "unsupported_launch_plan_schema"], "security_category": "schema", "explanation": "The launch plan does not satisfy the closed public schema."},
+    {"code": "LMXAPP-E-PROFILE-STATIC-DURABLE-PERSISTENCE", "stage": "manifest", "implementation_reasons": ["static_durable_persistence_unsupported"], "security_category": "capability-overclaim", "explanation": "static-web-v1 cannot claim durable relaunch persistence."},
+    {"code": "LMXAPP-E-STATIC-RECORDS-CONTRACT", "stage": "manifest", "implementation_reasons": ["static_assets_invalid", "static_bridge_methods_invalid", "static_bridge_path_invalid", "static_bridge_policy_invalid", "static_data_mode_invalid", "static_data_version_invalid", "static_migration_policy_invalid", "static_migrations_invalid", "static_records_authority_invalid", "static_records_contract_required", "static_records_manifest_invalid", "static_runtime_fields_invalid", "static_runtime_kind_invalid"], "security_category": "schema", "explanation": "The signed static records application does not satisfy its versioned frontend, storage, bridge or capability contract."},
+    {"code": "LMXAPP-E-STATIC-RECORDS-MIGRATION", "stage": "manifest", "implementation_reasons": ["records_fields_invalid", "records_identifier_invalid", "records_json_invalid", "records_migration_chain_invalid", "records_migration_defaults_invalid", "records_migration_noop", "records_migration_operation_invalid", "records_migration_operations_invalid", "records_migration_too_large", "records_migration_version_invalid"], "security_category": "schema", "explanation": "Static records migrations must be bounded data-only JSON and form a complete ordered forward chain. No user records were changed during package validation."},
+    {"code": "LMXAPP-E-CONTROLLER", "stage": "controller-envelope", "implementation_reasons": ["controller_envelope_missing", "controller_envelope_fields_invalid", "invalid_controller_envelope", "controller_envelope_project_mismatch", "controller_brand_asset_rejected", "controller_channel_detected", "artifact_role_invalid", "role_readiness_mismatch", "v2_embedded_product_ready_forbidden", "v2_legacy_role_forbidden"], "security_category": "authority", "explanation": "The trusted artifact role envelope is missing, invalid, inconsistent, or contains forbidden controller authority."},
+    {"code": "LMXAPP-E-INTEGRITY-MANIFEST", "stage": "artifact-index", "implementation_reasons": ["manifest_digest_mismatch", "artifact_index_digest_mismatch"], "security_category": "integrity", "explanation": "A declared digest does not match exact member bytes."},
+    {"code": "LMXAPP-E-INDEX", "stage": "artifact-index", "implementation_reasons": ["invalid_artifact_index", "invalid_artifact_index_record", "artifact_index_coverage_mismatch"], "security_category": "integrity", "explanation": "The artifact index is malformed or does not cover the exact member set."},
+    {"code": "LMXAPP-E-PROVENANCE", "stage": "build-provenance", "implementation_reasons": ["invalid_build_provenance", "build_provenance_mismatch"], "security_category": "integrity", "explanation": "Build provenance does not bind the launch plan, source digest, profile, and role."},
+    {"code": "LMXAPP-E-PROFILE-CLOSURE", "stage": "profile-closure", "implementation_reasons": ["member_outside_profile_scope", "entry_file_missing", "backend_contract_required", "static_profile_forbids_backend", "package_backend_entry_missing", "package_backend_source_missing", "package_migration_missing"], "security_category": "capability", "explanation": "The package contains content outside its closed profile or lacks required profile content."},
+    {"code": "LMXAPP-E-V2-PUBLISHER-ENVELOPE", "stage": "publisher-envelope", "implementation_reasons": ["invalid_publisher_envelope", "publisher_envelope_not_canonical"], "security_category": "publisher-trust", "explanation": "The generated-app V2 publisher envelope is malformed or not canonical."},
+    {"code": "LMXAPP-E-V2-TRUST-BINDING", "stage": "publisher-envelope", "implementation_reasons": ["publisher_envelope_binding_mismatch", "python_capability_build_receipt_mismatch"], "security_category": "publisher-trust", "explanation": "The generated-app V2 signed identity does not bind the exact package or Runtime capability evidence."},
+    {"code": "LMXAPP-E-V2-BRIDGE", "stage": "profile-closure", "implementation_reasons": ["v2_bridge_client_missing", "v2_bridge_client_digest_mismatch"], "security_category": "capability", "explanation": "The generated-app V2 bridge client is missing or differs from the exact declared digest."},
+    {"code": "LMXAPP-E-V2-PROFILE-CLOSURE", "stage": "profile-closure", "implementation_reasons": ["v2_declared_member_closure_mismatch", "v2_frontend_asset_outside_root", "v2_frontend_asset_paths_required", "v2_frontend_root_invalid", "v2_handler_root_invalid", "v2_migration_root_invalid"], "security_category": "capability", "explanation": "Generated-app V2 content is missing, undeclared, or outside its closed frontend, handler, or migration roots."},
+    {"code": "LMXAPP-E-V2-FORBIDDEN-RUNTIME", "stage": "content-scan", "implementation_reasons": ["forbidden_v2_runtime_artifact"], "security_category": "code-execution", "explanation": "Generated-app V2 content embeds a forbidden interpreter, native binary, dependency cache, or mutable Runtime artifact."},
+    {"code": "LMXAPP-E-SECRET", "stage": "content-scan", "implementation_reasons": ["forbidden_secret_path", "secret_material_detected"], "security_category": "secret", "explanation": "The package contains a forbidden secret path or secret-like material."},
+    {"code": "LMXAPP-E-RUNTIME-UNSUPPORTED", "stage": "runtime-policy", "implementation_reasons": ["unsupported_runtime_profile", "unsupported_activation_schema", "activation_policy_mismatch"], "security_category": "compatibility", "explanation": "The Runtime does not support the required version or closed profile policy."},
+    {"code": "LMXAPP-E-RUNTIME-EXECUTABLE-TRUST", "stage": "runtime-policy", "implementation_reasons": ["python_execution_not_trusted"], "security_category": "code-execution", "explanation": "Executable content is format-valid but lacks required publisher, capability, resource, or sandbox trust."}
+  ],
+  "internal_only": {
+    "description": "Builder-source collection and post-acceptance cache/host failures are not package-validation codes. They remain typed internal failures and must not be emitted as a different LMXApp validation code.",
+    "prefixes": ["build_", "content_", "source_", "project_root_", "cache_", "activation_", "probe_", "runtime_data_"]
+  }
+}

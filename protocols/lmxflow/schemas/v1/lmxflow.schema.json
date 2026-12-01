@@ -1,0 +1,650 @@
+{
+  "$id": "https://localmaxxing.ai/schemas/lmxflow/v1/lmxflow.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "case_ids": {
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "verifier_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "case_ids",
+        "verifier_sha256"
+      ],
+      "type": "object"
+    },
+    "budget": {
+      "additionalProperties": false,
+      "properties": {
+        "max_collection_items": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_frontier_calls": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_input_bytes": {
+          "maximum": 1073741824,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_model_calls": {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_output_bytes": {
+          "maximum": 1073741824,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_run_seconds": {
+          "maximum": 86400,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_run_seconds",
+        "max_model_calls",
+        "max_frontier_calls",
+        "max_input_bytes",
+        "max_output_bytes",
+        "max_collection_items"
+      ],
+      "type": "object"
+    },
+    "capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "filesystem": {
+          "additionalProperties": false,
+          "properties": {
+            "read": {
+              "items": {
+                "$ref": "#/$defs/relativePathPattern"
+              },
+              "maxItems": 64,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "write": {
+              "items": {
+                "$ref": "#/$defs/relativePathPattern"
+              },
+              "maxItems": 64,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "read",
+            "write"
+          ],
+          "type": "object"
+        },
+        "models": {
+          "items": {
+            "enum": [
+              "local",
+              "frontier"
+            ]
+          },
+          "maxItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "network": {
+          "const": "none"
+        }
+      },
+      "required": [
+        "filesystem",
+        "models",
+        "network"
+      ],
+      "type": "object"
+    },
+    "description": {
+      "maxLength": 4096,
+      "type": "string"
+    },
+    "format": {
+      "const": "lmxflow"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/workflowInput"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/workflowOutput"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "compiler": {
+          "$ref": "#/$defs/identifier"
+        },
+        "compiler_version": {
+          "$ref": "#/$defs/semver"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "compiler",
+        "compiler_version",
+        "source_sha256"
+      ],
+      "type": "object"
+    },
+    "routing": {
+      "additionalProperties": false,
+      "properties": {
+        "default_model_route": {
+          "enum": [
+            "local",
+            "frontier",
+            "local_then_frontier"
+          ]
+        },
+        "frontier_after_failures": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_local_strategies": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "default_model_route",
+        "max_local_strategies",
+        "frontier_after_failures"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "workflow_id": {
+      "$ref": "#/$defs/identifier"
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "workflow_id",
+    "version",
+    "name",
+    "description",
+    "capabilities",
+    "inputs",
+    "outputs",
+    "nodes",
+    "routing",
+    "budget",
+    "acceptance",
+    "provenance"
+  ],
+  "title": "LMXFlow v1",
+  "type": "object",
+  "$defs": {
+    "boundedJson": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "maxLength": 65536,
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/boundedJson"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/boundedJson"
+          },
+          "maxProperties": 1024,
+          "propertyNames": {
+            "maxLength": 128
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "identifier": {
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "node": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "items": {
+            "enum": [
+              "files.read",
+              "files.write",
+              "model.local",
+              "model.frontier"
+            ]
+          },
+          "maxItems": 4,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "$ref": "#/$defs/boundedJson"
+            },
+            "format": {
+              "enum": [
+                "json",
+                "markdown",
+                "csv"
+              ]
+            },
+            "frontier_model": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "include": {
+              "items": {
+                "$ref": "#/$defs/relativePathPattern"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "input_id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "local_model": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "max_bytes": {
+              "maximum": 16777216,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_depth": {
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_files": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_input_chars": {
+              "maximum": 262144,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_items": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_output_chars": {
+              "maximum": 262144,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maximum": {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minimum": {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "model": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "operation": {
+              "enum": [
+                "equals",
+                "contains",
+                "non_empty"
+              ]
+            },
+            "output_id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "pointer": {
+              "maxLength": 1024,
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*$",
+              "type": "string"
+            },
+            "replace": {
+              "type": "boolean"
+            },
+            "schema": {
+              "additionalProperties": {
+                "$ref": "#/$defs/boundedJson"
+              },
+              "maxProperties": 1024,
+              "type": "object"
+            },
+            "seconds": {
+              "maximum": 86400,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "template": {
+              "maxLength": 32768,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency": {
+          "enum": [
+            "pure",
+            "read_only",
+            "replaceable_write",
+            "external_effect",
+            "durable_wait"
+          ]
+        },
+        "inputs": {
+          "additionalProperties": {
+            "maxLength": 256,
+            "pattern": "^\\$(?:input\\.[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*|node\\.[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*\\.[a-z][a-z0-9_]{0,63})$",
+            "type": "string"
+          },
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "type": "object"
+        },
+        "max_attempts": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "needs": {
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "maxItems": 32,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "outputs": {
+          "additionalProperties": {
+            "enum": [
+              "any",
+              "boolean",
+              "directory",
+              "file",
+              "files",
+              "integer",
+              "json",
+              "receipt",
+              "records",
+              "text"
+            ]
+          },
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "type": "object"
+        },
+        "timeout_seconds": {
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "input.text",
+            "input.file",
+            "input.directory",
+            "input.boolean",
+            "input.integer",
+            "input.enum",
+            "files.list",
+            "files.read_text",
+            "files.write_text",
+            "files.write_structured",
+            "transform.template",
+            "transform.parse_json",
+            "transform.select",
+            "model.local",
+            "model.frontier",
+            "model.local_then_frontier",
+            "control.branch",
+            "control.map",
+            "control.join",
+            "control.wait",
+            "verify.value",
+            "verify.files",
+            "verify.schema",
+            "output.publish",
+            "output.receipt"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "needs",
+        "capabilities",
+        "inputs",
+        "outputs",
+        "config",
+        "timeout_seconds",
+        "max_attempts",
+        "idempotency"
+      ],
+      "type": "object"
+    },
+    "relativePath": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!~/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)(?!.*:)(?!.*[*?{}\\[\\]]).+$",
+      "type": "string"
+    },
+    "relativePathPattern": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!~/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)(?!.*:)(?!.*[{}\\[\\]]).+$",
+      "type": "string"
+    },
+    "semver": {
+      "maxLength": 128,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?(?:\\+[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workflowInput": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "enum"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "minItems": 2
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "options": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "description": {
+          "maxLength": 1024,
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "options": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "file",
+            "directory",
+            "boolean",
+            "integer",
+            "enum"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "required",
+        "description",
+        "options"
+      ],
+      "type": "object"
+    },
+    "workflowOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 1024,
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "node_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "port": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "boolean",
+            "directory",
+            "file",
+            "integer",
+            "json",
+            "receipt",
+            "records",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "description",
+        "node_id",
+        "port"
+      ],
+      "type": "object"
+    }
+  }
+}

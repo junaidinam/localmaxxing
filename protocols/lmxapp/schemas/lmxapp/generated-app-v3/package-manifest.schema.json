@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://localmaxxing.org/schemas/lmxapp/generated-app-v3/package-manifest.schema.json",
+  "title": "LMXApp generated-application V3 static records compiled package manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_compiler_version",
+    "source_manifest_path",
+    "source_manifest_sha256",
+    "app_id",
+    "name",
+    "version",
+    "runtime_profile",
+    "runtime",
+    "window",
+    "data_schema_version",
+    "data_migrations",
+    "acceptance_workflows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 9
+    },
+    "profile_compiler_version": {
+      "const": 1
+    },
+    "source_manifest_path": {
+      "const": "work/localmaxxing-app.json"
+    },
+    "source_manifest_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "app_id": {
+      "$ref": "#/$defs/appId"
+    },
+    "name": {
+      "$ref": "#/$defs/appName"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "runtime_profile": {
+      "const": "static-records-web-v1"
+    },
+    "runtime": {
+      "$ref": "#/$defs/runtime"
+    },
+    "window": {
+      "$ref": "#/$defs/window"
+    },
+    "data_schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65
+    },
+    "data_migrations": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/migrationPath"
+      }
+    },
+    "acceptance_workflows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "data_mode": {
+                "const": "ephemeral"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data_migrations": {
+            "maxItems": 0
+          },
+          "data_schema_version": {
+            "const": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "semver": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "appId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "runtimeIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/|~)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.\\.?/)[^\\u0000]+$"
+    },
+    "frontendPath": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/relativePath"
+        },
+        {
+          "pattern": "^content(?:/[^/]+)+$"
+        }
+      ]
+    },
+    "migrationPath": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/relativePath"
+        },
+        {
+          "pattern": "^migrations(?:/[^/]+)+\\.json$"
+        }
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "minimum_width",
+        "minimum_height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 4320
+        },
+        "minimum_width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 7680
+        },
+        "minimum_height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 4320
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "launch_mode",
+        "resource_transport",
+        "navigation_policy",
+        "content_root",
+        "entry_path",
+        "frontend_asset_paths",
+        "network_policy",
+        "filesystem_policy",
+        "bridge_profile",
+        "bridge_client_path",
+        "bridge_client_sha256",
+        "minimum_runtime_version",
+        "publisher_identity_sha256",
+        "adoption_policy",
+        "signature_algorithm",
+        "data_mode",
+        "migration_policy",
+        "capability_manifest_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "static_records_web"
+        },
+        "launch_mode": {
+          "const": "embedded_webview"
+        },
+        "resource_transport": {
+          "const": "app-resource"
+        },
+        "navigation_policy": {
+          "const": "packaged-content-only"
+        },
+        "content_root": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/relativePath"
+            },
+            {
+              "pattern": "^content(?:/[^/]+)*$"
+            }
+          ]
+        },
+        "entry_path": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/frontendPath"
+            },
+            {
+              "pattern": "\\.html?$"
+            }
+          ]
+        },
+        "frontend_asset_paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/frontendPath"
+          }
+        },
+        "network_policy": {
+          "const": "none"
+        },
+        "filesystem_policy": {
+          "const": "app-data-only"
+        },
+        "bridge_profile": {
+          "const": "window-lmx-records-v1"
+        },
+        "bridge_client_path": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/frontendPath"
+            },
+            {
+              "pattern": "\\.(?:js|mjs)$"
+            }
+          ]
+        },
+        "bridge_client_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "minimum_runtime_version": {
+          "$ref": "#/$defs/semver"
+        },
+        "publisher_identity_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "adoption_policy": {
+          "const": "per-install-or-explicit-adoption-v1"
+        },
+        "signature_algorithm": {
+          "const": "ed25519-v1"
+        },
+        "data_mode": {
+          "enum": [
+            "ephemeral",
+            "runtime-static-records-v1"
+          ]
+        },
+        "migration_policy": {
+          "enum": [
+            "none",
+            "forward-only-json-v1"
+          ]
+        },
+        "capability_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "data_mode": {
+                "const": "ephemeral"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "migration_policy": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data_mode": {
+                "const": "runtime-static-records-v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "migration_policy": {
+                "const": "forward-only-json-v1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

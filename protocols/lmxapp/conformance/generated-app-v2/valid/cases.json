@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "family": "generated-app-v2",
+  "cases": [
+    {
+      "id": "ephemeral-handler-candidate",
+      "recipe": "build-generated-app-v2",
+      "data_mode": "ephemeral",
+      "clauses": ["exact-content-closure", "publisher-envelope", "native-trust-required"]
+    },
+    {
+      "id": "sqlite-migration-candidate",
+      "recipe": "build-generated-app-v2",
+      "data_mode": "runtime-sqlite-v1",
+      "clauses": ["declared-migrations", "capability-digest", "external-build-receipt"]
+    },
+    {
+      "id": "selected-file-grant-candidate",
+      "recipe": "build-generated-app-v2",
+      "clauses": ["symbolic-file-grants", "runtime-brokered-filesystem"]
+    },
+    {
+      "id": "structural-signature-only",
+      "recipe": "inspect-generated-app-v2",
+      "clauses": ["signature-unverified", "trust-required", "never-product-ready"]
+    },
+    {
+      "id": "deterministic-rebuild",
+      "recipe": "rebuild-generated-app-v2-twice",
+      "clauses": ["byte-identical", "identity-identical"]
+    }
+  ]
+}

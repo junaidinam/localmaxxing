@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://localmaxxing.org/schemas/lmxapp/v1/controller-envelope.schema.json",
+  "title": "LMXApp v1 trusted controller envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_role", "readiness", "project_id", "legacy_role"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "artifact_role": {"enum": ["project_shell", "generated_preview", "product_candidate", "generated_application"]},
+    "readiness": {"enum": ["project_created", "verified_preview", "verification_passed", "product_ready"]},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "legacy_role": {"type": "boolean"}
+  },
+  "allOf": [
+    {"if": {"properties": {"artifact_role": {"const": "project_shell"}}}, "then": {"properties": {"readiness": {"const": "project_created"}}}},
+    {"if": {"properties": {"artifact_role": {"const": "generated_preview"}}}, "then": {"properties": {"readiness": {"const": "verified_preview"}, "legacy_role": {"const": false}}}},
+    {"if": {"properties": {"artifact_role": {"const": "product_candidate"}}}, "then": {"properties": {"readiness": {"const": "verification_passed"}, "legacy_role": {"const": false}}}},
+    {"if": {"properties": {"artifact_role": {"const": "generated_application"}}}, "then": {"properties": {"readiness": {"const": "product_ready"}, "legacy_role": {"const": false}}}}
+  ]
+}
