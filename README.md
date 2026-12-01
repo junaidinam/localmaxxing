@@ -8,9 +8,9 @@ LocalMaxxing Studio turns a description into a small offline tool. Start with an
 
 Studio packages the finished tool as a `.lmxapp` file. Anyone with LocalMaxxing Runtime can open it and use it offline without installing Studio or an AI model.
 
-<img width="1311" height="762" alt="Screenshot 2026-11-28 at 2 19 28 AM" src="https://github.com/user-attachments/assets/97aef74f-b264-444c-8b15-2c3f57751d41" />
+<img width="1311" height="762" alt="Studio home screen with fields for a project name and an app idea" src="docs/screenshots/01-studio-home.png" />
 
-
+[See all seven screenshots, from Studio home to the TaxMate calculator.](docs/screenshots/)
 
 ## Source
 
